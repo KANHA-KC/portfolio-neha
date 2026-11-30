@@ -28,6 +28,7 @@ export default function Hero({ profile }) {
   const field = useRef(null);
   const mirror = useRef(null);
   const [name, setName] = useState("");
+  const [focused, setFocused] = useState(false); // an empty, focused field shrinks to just the caret
 
   // Remember the visitor's name on this device (a convenience only; the site works without it).
   useEffect(() => {
@@ -68,7 +69,7 @@ export default function Hero({ profile }) {
     ro.observe(el.parentElement.parentElement);
     document.fonts?.ready.then(fit);
     return () => ro.disconnect();
-  }, [name]);
+  }, [name, focused]);
 
   useGSAP(
     () => {
@@ -182,7 +183,11 @@ export default function Hero({ profile }) {
           spellCheck={false}
           enterKeyHint="done"
           onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
-          onBlur={() => name.trim() && wave(".hw--hi .hl")}
+          onFocus={() => setFocused(true)}
+          onBlur={() => {
+            setFocused(false);
+            if (name.trim()) wave(".hw--hi .hl");
+          }}
         />
         {/* drawn copy of the prompt (or the typed name, invisible) so a blinking caret can sit right after it
             even when the field isn't focused */}
@@ -192,7 +197,7 @@ export default function Hero({ profile }) {
         <i className="hw-handle hw-handle--start" aria-hidden="true" />
         <i className="hw-handle hw-handle--end" aria-hidden="true" />
         </span>
-        <span ref={mirror} className={`hw-mirror ${name.trim() ? "has-name" : ""}`} aria-hidden="true">{name || "Type your name"}</span>
+        <span ref={mirror} className={`hw-mirror ${name.trim() ? "has-name" : ""}`} aria-hidden="true">{name || (focused ? "" : "Type your name")}</span>
       </div>
 
       <p className="hw hw--left hw--im" aria-hidden="true" data-depth="-8">
