@@ -1657,6 +1657,111 @@ html.is-marqueeing * {
   letter-spacing: var(--aubrey-tracking);
   font-weight: 400;
 }
+/* the name field as a "selected text" box: neon highlight, teal type, a drag handle at each end */
+.hw-select {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.1em 0.32em 0.04em;
+  background: var(--neon);
+  box-shadow: 0 18px 40px rgba(3, 65, 75, 0.35);
+}
+.hw-select .hw-input,
+.hw-select .hw-input::placeholder {
+  color: var(--teal);
+}
+.hw-select .hw-input {
+  caret-color: var(--paper);
+}
+/* the native placeholder stays for assistive tech but is drawn by .hw-ph instead */
+.hw-select .hw-input::placeholder {
+  color: transparent;
+}
+/* covers exactly the input's box (.hw-select's padding) and centres the text the way the input does */
+.hw-ph {
+  position: absolute;
+  inset: 0.1em 0.32em 0.04em;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  white-space: pre;
+}
+.hw-ph-text {
+  display: block;
+  padding-bottom: 0.06em; /* = the input's bottom padding */
+  font-family: var(--f-hand);
+  font-weight: 500;
+  font-size: calc(1em * var(--fit, 1));
+  line-height: normal; /* inputs never go below "normal", so match it */
+  letter-spacing: 0.01em;
+  color: var(--teal);
+}
+.hw-select:focus-within .hw-ph-text {
+  opacity: 0.55;
+}
+/* blinking white text cursor before the closing brace (the real caret takes over on focus) */
+.hw-caret {
+  display: inline-block;
+  width: max(2px, 0.045em);
+  height: 0.9em;
+  margin: 0 0.04em 0 0.02em;
+  vertical-align: -0.12em;
+  background: var(--paper);
+  border-radius: 1px;
+  animation: hw-blink 1.05s steps(1) infinite;
+}
+.hw-select:focus-within .hw-caret {
+  visibility: hidden;
+}
+@keyframes hw-blink {
+  50% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hw-caret { animation: none; }
+}
+.hw-select .hw-input:focus-visible {
+  background: none;
+}
+.hw-select:focus-within {
+  outline: 2px solid var(--paper);
+  outline-offset: 0;
+}
+.hw-handle {
+  position: absolute;
+  width: 2px;
+  background: var(--paper);
+  pointer-events: none;
+}
+.hw-handle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: clamp(8px, 0.09em, 14px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--paper);
+  translate: -50% 0;
+}
+/* start: runs from the box's top past its bottom, knob below */
+.hw-handle--start {
+  left: 0;
+  top: 0;
+  bottom: -0.2em;
+}
+.hw-handle--start::after {
+  bottom: 0;
+  translate: -50% 50%;
+}
+/* end: rises above the box's top, knob on top */
+.hw-handle--end {
+  right: 0;
+  top: -0.2em;
+  bottom: 0;
+}
+.hw-handle--end::after {
+  top: 0;
+  translate: -50% -50%;
+}
 .hero4-role {
   margin: 0 0 clamp(24px, 3vw, 40px) 0;
   font-family: var(--f-hand);
@@ -7245,4 +7350,10 @@ a:hover .media-icon {
     margin: 0 0 0 4.5vw;
     transform: none;
   }
+}
+
+/* phones: the neon name box is taller than bare text, so it runs a touch smaller and higher to clear "I'm" */
+@media (max-width: 760px) {
+  .hw--name { top: calc(175px + 16vw); }
+  .hw--name .hw-select { font-size: 0.8em; }
 }

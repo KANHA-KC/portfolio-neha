@@ -53,16 +53,19 @@ export default function Hero({ profile }) {
     const m = mirror.current;
     if (!el || !m) return;
     const fit = () => {
-      el.style.setProperty("--fit", "1");
-      const avail = el.parentElement.clientWidth;
+      el.parentElement.style.setProperty("--fit", "1"); // set on the box so the placeholder overlay scales too
+      // available width = the name column minus the highlight box's side padding
+      const box = el.parentElement;
+      const pad = parseFloat(getComputedStyle(box).paddingLeft) + parseFloat(getComputedStyle(box).paddingRight);
+      const avail = box.parentElement.clientWidth - pad;
       const w = m.getBoundingClientRect().width;
       const scale = w > avail ? avail / w : 1;
-      el.style.setProperty("--fit", scale.toFixed(3));
+      el.parentElement.style.setProperty("--fit", scale.toFixed(3));
       el.style.width = `${Math.ceil(Math.min(w, avail) + 4)}px`;
     };
     fit();
     const ro = new ResizeObserver(fit);
-    ro.observe(el.parentElement);
+    ro.observe(el.parentElement.parentElement);
     document.fonts?.ready.then(fit);
     return () => ro.disconnect();
   }, [name]);
@@ -164,6 +167,8 @@ export default function Hero({ profile }) {
 
       <div className={`hw hw--right hw--name ${name.trim() ? "has-name" : ""}`} data-depth="-16">
         <label htmlFor="hero-name" className="sr-only">Your name</label>
+        {/* the name sits in a neon "selected text" box with two drag handles, like a design tool */}
+        <span className="hw-select">
         <input
           ref={field}
           id="hero-name"
@@ -179,6 +184,15 @@ export default function Hero({ profile }) {
           onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
           onBlur={() => name.trim() && wave(".hw--hi .hl")}
         />
+        {/* drawn placeholder, so a blinking caret can sit just before the closing brace */}
+        {!name && (
+          <span className="hw-ph" aria-hidden="true">
+            <span className="hw-ph-text">{"{your name"}<i className="hw-caret" />{"}"}</span>
+          </span>
+        )}
+        <i className="hw-handle hw-handle--start" aria-hidden="true" />
+        <i className="hw-handle hw-handle--end" aria-hidden="true" />
+        </span>
         <span ref={mirror} className={`hw-mirror ${name.trim() ? "has-name" : ""}`} aria-hidden="true">{name || "{your name}"}</span>
       </div>
 
