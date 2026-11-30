@@ -176,7 +176,7 @@ export default function Hero({ profile }) {
           type="text"
           value={name}
           onChange={onName}
-          placeholder="{your name}"
+          placeholder="Type your name"
           maxLength={MAX_NAME}
           autoComplete="given-name"
           spellCheck={false}
@@ -184,16 +184,15 @@ export default function Hero({ profile }) {
           onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
           onBlur={() => name.trim() && wave(".hw--hi .hl")}
         />
-        {/* drawn placeholder, so a blinking caret can sit just before the closing brace */}
-        {!name && (
-          <span className="hw-ph" aria-hidden="true">
-            <span className="hw-ph-text">{"{your name"}<i className="hw-caret" />{"}"}</span>
-          </span>
-        )}
+        {/* drawn copy of the prompt (or the typed name, invisible) so a blinking caret can sit right after it
+            even when the field isn't focused */}
+        <span className={`hw-ph ${name ? "is-ghost" : ""}`} aria-hidden="true">
+          <span className="hw-ph-text">{name || "Type your name"}<i className="hw-caret" /></span>
+        </span>
         <i className="hw-handle hw-handle--start" aria-hidden="true" />
         <i className="hw-handle hw-handle--end" aria-hidden="true" />
         </span>
-        <span ref={mirror} className={`hw-mirror ${name.trim() ? "has-name" : ""}`} aria-hidden="true">{name || "{your name}"}</span>
+        <span ref={mirror} className={`hw-mirror ${name.trim() ? "has-name" : ""}`} aria-hidden="true">{name || "Type your name"}</span>
       </div>
 
       <p className="hw hw--left hw--im" aria-hidden="true" data-depth="-8">
