@@ -8,7 +8,7 @@ import { clip } from "@/lib/seo";
 
 export async function generateMetadata() {
   const p = await getProfile();
-  const description = clip(`${p.name} — ${p.role} in ${p.location}. ${p.headline} Logo design, brand identity, packaging and UX case studies.`);
+  const description = clip(`${p.name} — ${p.role} in ${p.location}. Logo, brand identity, illustration and packaging design for global brands.`);
   return {
     description,
     alternates: { canonical: "/" },

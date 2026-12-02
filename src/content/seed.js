@@ -16,11 +16,7 @@ export const profile = {
     "Good design looks good\nGreat design *tells a story*.\n\nPeople remember\nhow it *made them feel*.",
   intro:
     "A self-taught illustrator and brand designer based in India. Agency-sharpened and designing since before AI, I work across illustration, brand identity, and graphic design to give ideas a distinct personality and bring brands to life.",
-  bio: [
-    "I started out as an interaction designer, obsessing over the tiny moments between taps. Somewhere along the way I fell for both sides of the craft: the messy, human research — and the quiet precision of a well-drawn logo.",
-    "Today I lead projects end to end: framing problems with stakeholders, running research, prototyping, and building the design systems and brand guidelines that keep it all consistent.",
-    "Outside of work you’ll find me hunting for hand-lettered shop signs, filling notebooks with diagrams nobody asked for, and mentoring younger designers who are just finding their voice."
-  ],
+  bio: [], // unused; old template text removed
   // About page story. Wrap words in *asterisks* to set them in the handwritten accent.
   storyTitle: "I came to design\nthrough *clothes*.",
   story: [
@@ -87,15 +83,12 @@ export const categories = [
   { slug: "ai-videos", title: "AI Videos", icon: "▶", order: 6, description: "AI-generated video concepts, reels and motion stories." }
 ];
 
+// Brand and graphic design only: she doesn't offer UX services.
 export const services = [
-  { group: "ux", order: 1, title: "UX Research", description: "Interviews, usability tests & synthesis that find the real problem." },
-  { group: "ux", order: 2, title: "Product Design", description: "From fuzzy problem to shipped, polished pixels." },
-  { group: "ux", order: 3, title: "Design Systems", description: "Tokens, components & docs engineers actually enjoy." },
-  { group: "ux", order: 4, title: "Accessibility", description: "WCAG AAA, built in from the first sketch." },
-  { group: "brand", order: 5, title: "Logo Design", description: "Marks with meaning — sketched by hand, refined to the pixel." },
-  { group: "brand", order: 6, title: "Brand Identity", description: "Colour, type, voice & guidelines that hold together." },
-  { group: "brand", order: 7, title: "Packaging & Print", description: "Labels, boxes, posters and things you can hold." },
-  { group: "brand", order: 8, title: "Illustration", description: "Spot drawings & icon sets with a warm hand." }
+  { group: "brand", order: 1, title: "Logo Design", description: "Marks with meaning — sketched by hand, refined to the pixel." },
+  { group: "brand", order: 2, title: "Brand Identity", description: "Colour, type, voice & guidelines that hold together." },
+  { group: "brand", order: 3, title: "Packaging & Print", description: "Labels, boxes, posters and things you can hold." },
+  { group: "brand", order: 4, title: "Illustration", description: "Spot drawings & icon sets with a warm hand." }
 ];
 
 // From the résumé (Work Experience). `highlight` shows in the right-hand column.

@@ -24,7 +24,8 @@ export async function generateMetadata({ params }) {
   const data = await load(slug);
   if (!data) return { title: "Not found", robots: { index: false } };
   const { category, profile } = data;
-  const title = `${category.title} Portfolio`;
+  // "Brand identity" → "Brand Identity Portfolio" (title case reads better in search results)
+  const title = `${category.title.replace(/\b\w/g, (c) => c.toUpperCase())} Portfolio`;
   const description = clip(`${category.title} by ${profile.name}, ${profile.role.toLowerCase()} based in ${profile.location}. ${category.description}`);
   return {
     title,

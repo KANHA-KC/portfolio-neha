@@ -7,7 +7,7 @@ import Cursor from "@/components/Cursor";
 import Preloader from "@/components/Preloader";
 import JsonLd from "@/components/JsonLd";
 import { getCategories, getProfile, getProjects } from "@/content";
-import { SITE_URL, clip, personSchema, websiteSchema } from "@/lib/seo";
+import { EXPERTISE, SITE_URL, clip, personSchema, websiteSchema } from "@/lib/seo";
 
 // Type system — PP Neue Montreal everywhere; Aubrey only for the big hero words.
 const montreal = localFont({
@@ -64,17 +64,9 @@ export async function generateMetadata() {
     applicationName: `${p.name} Portfolio`,
     authors: [{ name: p.name, url: SITE_URL }],
     creator: p.name,
-    keywords: [
-      p.name,
-      "UX designer Mumbai",
-      "graphic designer India",
-      "logo designer",
-      "brand identity designer",
-      "product designer portfolio",
-      "UI UX portfolio",
-      "packaging design",
-      "design systems"
-    ],
+    keywords: [p.name, `graphic designer ${(p.location || "India").split(",")[0].trim()}`, "brand identity designer India", "illustrator portfolio", ...EXPERTISE.map((e) => e.toLowerCase())],
+    // Search Console ownership: set GOOGLE_SITE_VERIFICATION to the token from the HTML-tag method.
+    ...(process.env.GOOGLE_SITE_VERIFICATION && { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }),
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
     // One favicon everywhere: public/favicon.ico
     icons: {

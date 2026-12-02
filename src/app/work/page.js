@@ -7,7 +7,7 @@ export async function generateMetadata() {
   const p = await getProfile();
   const description = clip(`Portfolio of ${p.name}: logo design, brand identity, illustration, packaging, marketing and AI video work for Indian and global brands.`);
   return {
-    title: "Work — Logo, Brand Identity & Graphic Design Portfolio",
+    title: "Work — Logo, Brand & Graphic Design Portfolio",
     description,
     alternates: { canonical: "/work" },
     openGraph: { title: `Work — ${p.name}`, description, url: "/work", images: SITE_OG_IMAGES }
@@ -34,7 +34,7 @@ export default async function WorkPage() {
       <JsonLd
         data={collectionSchema({
           name: `Work — ${profile.name}`,
-          description: "UX case studies, logo design, branding, packaging and illustration.",
+          description: "Logo design, brand identity, illustration, packaging, marketing and AI video work.",
           path: "/work",
           projects
         })}

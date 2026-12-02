@@ -20,6 +20,9 @@ export const SITE_OG_IMAGES = [{ url: "/opengraph-image", width: 1200, height: 6
 export const categoryPath = (slug) => `/work/category/${slug}`;
 export const projectPath = (slug) => `/work/${slug}`;
 
+// What she's known for, in the words people search with (kept to the disciplines her work actually shows).
+export const EXPERTISE = ["Graphic design", "Brand identity", "Logo design", "Illustration", "Packaging design", "Social media design", "Marketing collateral", "AI video"];
+
 export function personSchema(profile) {
   return {
     "@type": "Person",
@@ -32,7 +35,8 @@ export function personSchema(profile) {
     image: profile.portrait?.src ? absolute(profile.portrait.src) : undefined,
     address: profile.location ? { "@type": "PostalAddress", addressLocality: profile.location.split(",")[0].trim(), addressCountry: profile.location.split(",").pop().trim() } : undefined,
     sameAs: profile.socials.map((s) => s.href).filter(Boolean),
-    knowsAbout: ["UX design", "Product design", "Logo design", "Brand identity", "Graphic design", "Design systems", "Accessibility"]
+    knowsAbout: EXPERTISE,
+    hasOccupation: { "@type": "Occupation", name: profile.role, occupationLocation: profile.location ? { "@type": "City", name: profile.location.split(",")[0].trim() } : undefined }
   };
 }
 

@@ -153,7 +153,7 @@ export function normalizeService(raw) {
   return {
     title: str(raw.title),
     description: str(raw.description),
-    group: str(raw.group, "ux"),
+    group: str(raw.group, "brand"),
     order: num(raw.order, 99)
   };
 }
