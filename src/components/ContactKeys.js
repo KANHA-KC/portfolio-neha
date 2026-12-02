@@ -274,7 +274,6 @@ function Key({ href, label, icon, tone, note, notePos, download, external, short
         ref={anchorRef}
         href={href}
         className={`ckey-btn${down ? " is-down" : ""}`}
-        aria-label={`${label} (${shortcutLabel})`}
         aria-keyshortcuts={`Alt+${shortcut}`}
         title={`${label} — Shortcut: ${shortcutLabel}`}
         data-cursor={label.toLowerCase()}
@@ -289,7 +288,8 @@ function Key({ href, label, icon, tone, note, notePos, download, external, short
         onKeyUp={(e) => e.key === "Enter" && release()}
         onBlur={release}
       >
-        <span className="ckey-cap">
+        <span className="sr-only">{label}</span>
+        <span className="ckey-cap" aria-hidden="true">
           <span className="ckey-top">
             {shortcut && (
               <span className="ckey-engraved" aria-hidden="true">

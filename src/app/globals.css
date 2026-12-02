@@ -7371,3 +7371,63 @@ a:hover .media-icon {
   .hw--name { top: calc(175px + 16vw); }
   .hw--name .hw-select { font-size: 0.8em; }
 }
+
+/* ==========================================================================
+   Touch targets: every tappable control is at least 44px tall.
+   Small text links get padding that is cancelled by an equal negative margin,
+   so the hit area grows without moving anything on screen.
+   ========================================================================== */
+.nav-mark,
+.nav-link,
+.menu-btn,
+.filter {
+  min-height: 44px;
+}
+.nav-link {
+  align-items: center;
+}
+.footer-grid > :is(nav, div) a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  margin-block: -8px; /* keeps the columns' rhythm close to before */
+}
+.footer-grid > div,
+.footer-grid > nav {
+  row-gap: 4px; /* the links' own 44px height now does most of the spacing */
+}
+.footer .to-top {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -12px;
+}
+@media (max-width: 760px) {
+  /* transparent borders add tap area above and below without growing the neon box */
+  .hw-input {
+    border-block: 11px solid transparent;
+    background-clip: padding-box;
+    margin-block: -11px;
+    min-height: 44px;
+  }
+}
+
+/* ==========================================================================
+   Contrast: neon words in headings on the light background were 1.4:1.
+   They now sit on a neon marker block with dark teal text (7.3:1),
+   the same treatment as "Schbang, Webenza" and "tells a story".
+   Headings on teal (About "Neha", the footer) keep plain neon text.
+   ========================================================================== */
+.section-title em,
+.work-head .page-title em,
+.story-title em,
+.nf-title em {
+  color: var(--teal-0);
+  background: var(--neon);
+  padding: 0 0.16em 0.04em;
+  margin: 0 0.04em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}

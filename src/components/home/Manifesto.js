@@ -16,7 +16,7 @@ export default function Manifesto({ text }) {
       const textContainer = el?.querySelector(".manifesto-text");
       if (!textContainer) return;
 
-      const split = SplitText.create(textContainer, { type: "words", wordsClass: "mw", tag: "span" });
+      const split = SplitText.create(textContainer, { type: "words", wordsClass: "mw", tag: "span", aria: "none" });
       const words = split.words || [];
       const ring = el.querySelector(".mf-badge-ring");
       const circle = el.querySelector(".mf-badge-circle");

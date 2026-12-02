@@ -10,7 +10,7 @@ export default function Gallery({ project }) {
           <Reveal as="li" key={i} className={`mosaic-item mosaic-item--${g.size || g.aspect}`} delay={(i % 3) * 80}>
             <figure>
               <Media
-                image={g.image}
+                image={g.image && g.image.alt === g.caption ? { ...g.image, alt: `${project.title}: ${g.caption}` } : g.image}
                 aspect={g.aspect}
                 label={g.caption}
                 palette={project.palette}

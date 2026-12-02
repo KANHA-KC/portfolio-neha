@@ -40,7 +40,8 @@ export default function Footer({ site, categories = [] }) {
       <div className="footer-grid">
         {/* Neon up-arrow button sitting on the divider line; "back to top" circles round it on hover */}
         {!isContact && (
-          <a href="#main" className="to-top-orb" aria-label="Back to top">
+          <a href="#main" className="to-top-orb">
+            <span className="sr-only">Back to top</span>
             <svg className="to-top-ring" viewBox="0 0 120 120" aria-hidden="true">
               <defs>
                 <path id="to-top-path" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1-94 0" />
