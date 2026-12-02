@@ -141,6 +141,8 @@ export default function Cursor() {
       if (!el) return { tool: state.canvasTool };
       const labelled = el.closest("[data-cursor]");
       const label = labelled?.getAttribute("data-cursor");
+      // images (not inside links): colour picker with a live swatch; click picks the colour and copies the hex
+      if (el.tagName === "IMG" && !el.closest(INTERACTIVE)) return { tool: "eyedropper", img: el };
       if (el.closest(INTERACTIVE) || labelled) {
         return { tool: state.canvasTool, isLink: true, label: label && label !== "home" ? label : "" };
       }
