@@ -141,13 +141,9 @@ export default function Cursor() {
       if (!el) return { tool: state.canvasTool };
       const labelled = el.closest("[data-cursor]");
       const label = labelled?.getAttribute("data-cursor");
-      if (el.closest(FIELD)) return { tool: "type" };
-      if (label === "drag" || el.closest("[data-drag], .is-draggable")) return { tool: state.down ? "grab" : "hand", label: label === "drag" ? "drag" : "" };
-      if (el.tagName === "IMG" && !el.closest(INTERACTIVE)) return { tool: "eyedropper", img: el };
-      if (el.closest(".peek")) return { tool: "zoom" };
-      if (label && label !== "home" && ZOOMY.test(label)) return { tool: "zoom", label };
-      if (el.closest(INTERACTIVE) || labelled) return { tool: state.canvasTool, isLink: true, label: label && label !== "home" ? label : "" };
-      if (el.closest(TEXT) || el.closest(".hw")) return { tool: "type" };
+      if (el.closest(INTERACTIVE) || labelled) {
+        return { tool: state.canvasTool, isLink: true, label: label && label !== "home" ? label : "" };
+      }
       return { tool: state.canvasTool };
     };
 

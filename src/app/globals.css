@@ -144,7 +144,7 @@ ul {
   list-style: none;
 }
 em {
-  font-style: italic;
+  font-style: normal;
 }
 ::selection {
   background: var(--gold);
@@ -223,7 +223,7 @@ em {
 .eyebrow-num {
   font-family: var(--f-display);
   letter-spacing: var(--aubrey-tracking);
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   text-transform: none;
   font-size: 0.95rem;
@@ -281,10 +281,10 @@ em {
 }
 .btn:hover {
   background: var(--bg-h);
-  transform: translateY(-2px) rotate(-1.5deg);
+  transform: scale(1.04);
 }
 .btn:hover span {
-  transform: translateX(4px) rotate(-12deg);
+  transform: none;
 }
 .btn--aqua {
   --bg: var(--pearl);
@@ -431,8 +431,7 @@ em {
 }
 .section-title em {
   color: var(--accent-ink);
-  font-style: italic;
-  font-synthesis: style;
+  font-style: normal;
 }
 .section-hand {
   display: inline-block;
@@ -2010,7 +2009,7 @@ html.is-marqueeing * {
   font-family: var(--f-display);
   letter-spacing: var(--aubrey-tracking);
   font-variation-settings: "SOFT" 100, "WONK" 1;
-  font-style: italic;
+  font-style: normal;
   font-size: clamp(1.1rem, 2vw, 1.75rem);
   line-height: 1.2;
   padding-right: 0.6em;
@@ -2928,7 +2927,7 @@ html.is-marqueeing * {
 .work-all span {
   font-family: var(--f-display);
   letter-spacing: var(--aubrey-tracking);
-  font-style: italic;
+  font-style: normal;
   font-size: 2rem;
   line-height: 1;
 }
@@ -3017,7 +3016,7 @@ html.is-marqueeing * {
 .note-num {
   font-family: var(--f-display);
   letter-spacing: var(--aubrey-tracking);
-  font-style: italic;
+  font-style: normal;
   color: var(--teal);
   font-size: 1.1rem;
 }
@@ -3486,7 +3485,7 @@ html.is-marqueeing * {
 .case-num {
   font-family: var(--f-display);
   letter-spacing: var(--aubrey-tracking);
-  font-style: italic;
+  font-style: normal;
   font-size: clamp(5rem, 14vw, 13rem);
   line-height: 0.75;
   color: var(--neon);
@@ -3590,7 +3589,7 @@ html.is-marqueeing * {
 .case-label span {
   font-family: var(--f-display);
   letter-spacing: var(--aubrey-tracking);
-  font-style: italic;
+  font-style: normal;
   font-size: 2rem;
   color: var(--spark);
 }
@@ -3724,7 +3723,7 @@ html.is-marqueeing * {
   font-family: var(--f-display);
   letter-spacing: var(--aubrey-tracking);
   font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 72;
-  font-style: italic;
+  font-style: normal;
   font-weight: 350;
   font-size: clamp(1.7rem, 3.6vw, 3.2rem);
   line-height: 1.18;
@@ -3806,7 +3805,7 @@ html.is-marqueeing * {
   margin-top: 0.08em;
 }
 .about-title em {
-  font-style: italic;
+  font-style: normal;
 }
 /* ---- about: illustrated flower next to the name ---- */
 .about-wave {
@@ -4081,7 +4080,7 @@ html.is-marqueeing * {
   text-wrap: balance;
 }
 .story-title em {
-  font-style: italic;
+  font-style: normal;
   color: var(--accent-ink);
   font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
 }
@@ -4107,7 +4106,7 @@ html.is-marqueeing * {
 .story-stat b {
   font-family: var(--f-display);
   letter-spacing: var(--aubrey-tracking);
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   font-size: clamp(2rem, 3vw, 2.6rem);
   line-height: 1;
@@ -5719,7 +5718,7 @@ a:hover .media-icon {
 .hat-n {
   font-family: var(--f-display);
   letter-spacing: var(--aubrey-tracking);
-  font-style: italic;
+  font-style: normal;
   opacity: 0.7;
 }
 .hat-big--ux {
@@ -6290,7 +6289,7 @@ a:hover .media-icon {
   font-family: var(--f-display);
   letter-spacing: var(--aubrey-tracking);
   font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 72;
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   font-size: 1.48rem;
   line-height: 1.1;
