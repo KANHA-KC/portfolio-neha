@@ -5218,13 +5218,13 @@ a:hover .media-icon {
 .disc-chip:hover,
 .filter:hover {
   background: var(--mist);
-  transform: rotate(-2deg);
+  transform: none;
 }
 .filter.is-on {
   background: var(--teal);
   border-color: var(--teal);
   color: #fff;
-  transform: rotate(-2deg);
+  transform: none;
   box-shadow: 3px 3px 0 var(--gold);
 }
 .filter.is-on sup {
@@ -7430,4 +7430,32 @@ a:hover .media-icon {
   margin: 0 0.04em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+}
+
+/* phones: same space above the hero buttons (from the stats) as below them (to the section's edge) */
+@media (max-width: 760px) {
+  .hero-intro { padding-bottom: 32px; }
+  .hero-intro-actions { margin-top: 22px; } /* + the grid's 10px gap = 32px */
+}
+
+/* phones: About photo note on a single line */
+@media (max-width: 760px) {
+  .about-hair-text br { display: none; }
+  .about-hair-text { white-space: nowrap; }
+  .about-hair-mark { margin-left: 0.25em; }
+}
+
+/* About numbers: "+" in the same white as the figure */
+.page.about .kpi-suffix { color: var(--mist); }
+/* phones/tablets (and touch screens): the hover details show as static text under each number */
+@media (hover: none), (max-width: 900px) {
+  .page.about .kpi-detail {
+    display: block;
+    opacity: 0.9;
+    transform: none;
+    min-height: 0;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    margin-top: 4px;
+  }
 }

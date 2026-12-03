@@ -59,7 +59,9 @@ export default function Hero({ profile }) {
       const box = el.parentElement;
       const pad = parseFloat(getComputedStyle(box).paddingLeft) + parseFloat(getComputedStyle(box).paddingRight);
       const avail = box.parentElement.clientWidth - pad;
-      const w = m.getBoundingClientRect().width;
+      // the mirror sits outside the box, whose text can run smaller (phones: 0.8em), so measure at the box's size
+      const ratio = parseFloat(getComputedStyle(box).fontSize) / parseFloat(getComputedStyle(m).fontSize) || 1;
+      const w = m.getBoundingClientRect().width * ratio;
       const scale = w > avail ? avail / w : 1;
       el.parentElement.style.setProperty("--fit", scale.toFixed(3));
       el.style.width = `${Math.ceil(Math.min(w, avail) + 4)}px`;

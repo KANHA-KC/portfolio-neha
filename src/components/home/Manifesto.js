@@ -35,7 +35,7 @@ export default function Manifesto({ text }) {
           .to(circle, { scale: 1, rotate: -10, duration: 0.5, ease: "back.out(2)" }, 0)
           .to(ring, { rotate: "+=180", duration: 1.2, ease: "none" }, 0)
           .to(track, { height: 260, duration: 1.2, ease: "none" }, 0.1)
-          .to(sticker, { scale: 1, rotate: 6, duration: 0.4, ease: "back.out(2)" }, ">-0.15");
+          .to(sticker, { scale: 1, rotate: 0, duration: 0.4, ease: "back.out(2)" }, ">-0.15");
 
       const mm = gsap.matchMedia();
       // Desktop: stop and pin this whole section (brands marquee + manifesto) when it reaches
