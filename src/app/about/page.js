@@ -298,8 +298,7 @@ export default async function AboutPage() {
       )}
 
       {/* ---- toolbox ---- */}
-      <section className="desk" aria-labelledby="desk-tools-title">
-        <h2 id="desk-tools-title" className="sr-only">Design and AI Tools</h2>
+      <section className="desk" aria-label="Tools">
         {kits.some((k) => k.items.length) && (
           <div className="desk-tools">
             {kits.filter((k) => k.items.length).map((kit) => (
