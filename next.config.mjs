@@ -7,6 +7,7 @@ const nextConfig = {
     agentUpgrade: "security"
   },
   images: {
+    formats: ["image/avif", "image/webp"],
     // Images uploaded to the Wix Media Manager
     remotePatterns: [new URL("https://static.wixstatic.com/**")]
   },
@@ -18,6 +19,12 @@ const nextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" }
+        ]
+      },
+      {
+        source: "/(Projects|brand|story|tools|logo-marquee|intro|fonts)/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, stale-while-revalidate=86400" }
         ]
       }
     ];

@@ -6,10 +6,10 @@ import NextProject from "@/components/work/NextProject";
 import Gallery from "@/components/work/Gallery";
 
 // Long-form UX case study. Every section is optional — empty CMS fields simply don't render.
-export default function CaseStudy({ project: p, next }) {
+export default function CaseStudy({ project: p, next, crumbs }) {
   let n = 0;
   const label = (text) => (
-    <Reveal className="case-label">
+    <Reveal as="h2" className="case-label">
       <span>{String(++n).padStart(2, "0")}</span> {text}
     </Reveal>
   );
@@ -18,6 +18,7 @@ export default function CaseStudy({ project: p, next }) {
     <article className="case" style={{ "--wash": p.palette.wash, "--frame": p.palette.frame, "--ink": p.palette.ink, "--spark": p.palette.spark }}>
       <ProjectHero
         project={p}
+        crumbs={crumbs}
         num={String(p.order).padStart(2, "0")}
         meta={[["Role", p.role], ["Client", p.client], ["Timeline", p.timeline], ["Platform", p.platform]]}
       />

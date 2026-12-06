@@ -3,9 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import WorkGallery from "@/components/work/WorkGallery";
 import DisciplineLinks from "@/components/work/DisciplineLinks";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { getCategories, getProfile, getProjects } from "@/content";
-import { categoryPath, collectionSchema, clip, SITE_OG_IMAGES } from "@/lib/seo";
+import { breadcrumbSchema, categoryPath, collectionSchema, clip, lowerDiscipline, socialMeta } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return (await getCategories()).map((c) => ({ category: c.slug }));
@@ -26,12 +27,18 @@ export async function generateMetadata({ params }) {
   const { category, profile } = data;
   // "Brand identity" → "Brand Identity Portfolio" (title case reads better in search results)
   const title = `${category.title.replace(/\b\w/g, (c) => c.toUpperCase())} Portfolio`;
-  const description = clip(`${category.title} by ${profile.name}, ${profile.role.toLowerCase()} based in ${profile.location}. ${category.description}`);
+  const rich = `${category.title} by ${profile.name}, ${lowerDiscipline(profile.role)} in ${profile.location}. ${category.description}`;
+  const description = rich.length <= 155 ? rich : clip(`${category.title} by ${profile.name} (${profile.location}). ${category.description}`);
   return {
     title,
     description,
     alternates: { canonical: categoryPath(slug) },
-    openGraph: { title: `${title} — ${profile.name}`, description, url: categoryPath(slug), images: SITE_OG_IMAGES }
+    ...socialMeta({
+      title: `${title} — ${profile.name}`,
+      description,
+      url: categoryPath(slug),
+      siteName: `${profile.name} — Portfolio`
+    })
   };
 }
 
@@ -52,11 +59,18 @@ async function Category({ params }) {
   return (
     <section className="page work-page">
       <header className="page-head work-head">
+        <Breadcrumbs
+          items={[
+            { name: "Home", href: "/" },
+            { name: "Work", href: "/work" },
+            { name: category.title, href: categoryPath(slug) }
+          ]}
+        />
         <h1 className="page-title">
           {category.title}
         </h1>
         <p className="page-lede">
-          {category.description} Selected {category.title.toLowerCase()} work by {profile.name}, {profile.location}.
+          {category.description} Selected {lowerDiscipline(category.title)} work by {profile.name}, {profile.location}.
         </p>
       </header>
 
@@ -72,12 +86,19 @@ async function Category({ params }) {
       </div>
 
       <JsonLd
-        data={collectionSchema({
-          name: `${category.title} — ${profile.name}`,
-          description: category.description,
-          path: categoryPath(slug),
-          projects
-        })}
+        data={[
+          collectionSchema({
+            name: `${category.title} — ${profile.name}`,
+            description: category.description,
+            path: categoryPath(slug),
+            projects
+          }),
+          breadcrumbSchema([
+            { name: "Home", href: "/" },
+            { name: "Work", href: "/work" },
+            { name: category.title, href: categoryPath(slug) }
+          ])
+        ]}
       />
     </section>
   );

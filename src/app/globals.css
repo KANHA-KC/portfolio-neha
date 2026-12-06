@@ -4175,15 +4175,58 @@ html.is-marqueeing * {
   outline: none;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  transition: transform 0.2s var(--ease), box-shadow 0.2s;
+  transition: box-shadow 200ms var(--ease);
 }
-.peek:hover,
+.peek::before,
+.peek::after {
+  content: "";
+  position: absolute;
+  left: 0.22em;
+  right: 0.22em;
+  bottom: 0.05em;
+  height: clamp(1.25px, 0.06em, 2px);
+  background: currentColor;
+  pointer-events: none;
+}
+.peek::before {
+  opacity: 0.28;
+}
+.peek::after {
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition:
+    transform 240ms var(--ease),
+    opacity 200ms var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .peek:hover {
+    box-shadow: 0 4px 14px -4px rgba(3, 65, 75, 0.35);
+  }
+  .peek:hover::after {
+    opacity: 0.92;
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
 .peek:focus-visible {
   box-shadow: 0 4px 14px -4px rgba(3, 65, 75, 0.35);
-}
-.peek:focus-visible {
   outline: 2px solid var(--teal);
   outline-offset: 2px;
+}
+.peek:focus-visible::after {
+  opacity: 0.92;
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .peek {
+    transition: box-shadow 150ms ease !important;
+  }
+  .peek::after {
+    transform: scaleX(1);
+    transition: opacity 150ms ease !important;
+  }
 }
 .peek-card {
   position: fixed;
@@ -5063,6 +5106,47 @@ html.is-marqueeing * {
 .crumbs,
 .case-crumbs {
   display: none !important;
+}
+.seo-crumbs {
+  margin-bottom: 14px;
+  font-family: var(--f-alt);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.seo-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.seo-crumbs a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.seo-crumbs a:hover {
+  color: var(--teal);
+  text-decoration-color: currentColor;
+}
+.seo-crumbs [aria-current="page"] {
+  color: var(--ink);
+  font-weight: 500;
+}
+.seo-crumbs-sep {
+  opacity: 0.5;
+}
+.case-hero .seo-crumbs {
+  max-width: var(--max);
+  margin: 0 auto 18px;
+  color: color-mix(in srgb, var(--mist) 82%, transparent);
+}
+.case-hero .seo-crumbs a:hover {
+  color: var(--neon);
+}
+.case-hero .seo-crumbs [aria-current="page"] {
+  color: var(--paper);
 }
 
 /* ---------- discipline links + related work ---------- */

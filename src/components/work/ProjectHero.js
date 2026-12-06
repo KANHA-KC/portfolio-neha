@@ -1,12 +1,15 @@
+import Breadcrumbs from "@/components/Breadcrumbs";
+
 // Hyphenated words ("budget-friendly") never split across lines: the whole word wraps instead.
 const keepCompounds = (text) =>
   String(text)
     .split(/(\S+-\S+)/)
     .map((part, i) => (i % 2 ? <span key={i} style={{ whiteSpace: "nowrap" }}>{part}</span> : part));
 
-export default function ProjectHero({ project: p, num, meta }) {
+export default function ProjectHero({ project: p, num, meta, crumbs }) {
   return (
     <header className="case-hero">
+      <Breadcrumbs items={crumbs} />
       <div className={`case-hero-top${num ? "" : " case-hero-top--plain"}`}>
         {num && <span className="case-num">{num}</span>}
         <div>

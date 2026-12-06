@@ -4,16 +4,21 @@ import Manifesto from "@/components/home/Manifesto";
 import SelectedWork from "@/components/home/SelectedWork";
 import Testimonials from "@/components/home/Testimonials";
 import { getCategories, getProfile, getProjects, getTestimonials } from "@/content";
-import { clip } from "@/lib/seo";
+import { SITE_TITLE, clip, socialMeta } from "@/lib/seo";
 
 export async function generateMetadata() {
   const p = await getProfile();
-  const description = clip(`${p.name} — ${p.role} in ${p.location}. Logo, brand identity, illustration and packaging design for global brands.`);
+  const description = clip(`${p.name} — Brand designer, graphic designer and illustrator in ${p.location}. Logo, brand identity, illustration and packaging design.`);
   return {
     description,
     alternates: { canonical: "/" },
-    openGraph: { description, url: "/" },
-    twitter: { card: "summary_large_image", description }
+    ...socialMeta({
+      title: SITE_TITLE,
+      description,
+      url: "/",
+      siteName: `${p.name} — Portfolio`,
+      images: null
+    })
   };
 }
 

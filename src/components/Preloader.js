@@ -211,7 +211,7 @@ export default function Preloader() {
   return (
     <div ref={ref} className="preloader" aria-hidden="true">
       {/* 4K for large screens, 1080p for phones/tablets (it's shown wider than the screen there, cropped to the middle). */}
-      <video className="pre-video" muted playsInline preload="auto" poster="/intro/intro-first.jpg" disablePictureInPicture tabIndex={-1}>
+      <video className="pre-video" muted playsInline preload="metadata" poster="/intro/intro-first.jpg" disablePictureInPicture tabIndex={-1}>
         <source src="/intro/intro-1080.mp4" type="video/mp4" media="(max-width: 1100px)" />
         <source src="/intro/intro-4k.mp4" type="video/mp4" />
       </video>

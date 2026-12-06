@@ -1,16 +1,23 @@
 import WorkGallery from "@/components/work/WorkGallery";
+import DisciplineLinks from "@/components/work/DisciplineLinks";
 import JsonLd from "@/components/JsonLd";
 import { getCategories, getProfile, getProjects } from "@/content";
-import { collectionSchema, clip, SITE_OG_IMAGES } from "@/lib/seo";
+import { breadcrumbSchema, collectionSchema, clip, socialMeta } from "@/lib/seo";
 
 export async function generateMetadata() {
   const p = await getProfile();
+  const title = "Work — Logo, Brand & Graphic Design Portfolio";
   const description = clip(`Portfolio of ${p.name}: logo design, brand identity, illustration, packaging, marketing and AI video work for Indian and global brands.`);
   return {
-    title: "Work — Logo, Brand & Graphic Design Portfolio",
+    title,
     description,
     alternates: { canonical: "/work" },
-    openGraph: { title: `Work — ${p.name}`, description, url: "/work", images: SITE_OG_IMAGES }
+    ...socialMeta({
+      title: `${title} — ${p.name}`,
+      description,
+      url: "/work",
+      siteName: `${p.name} — Portfolio`
+    })
   };
 }
 
@@ -31,13 +38,22 @@ export default async function WorkPage() {
       </header>
 
       <WorkGallery projects={projects} categories={categories} />
+      <div className="cat-foot">
+        <DisciplineLinks categories={categories} label="Browse by discipline" />
+      </div>
       <JsonLd
-        data={collectionSchema({
-          name: `Work — ${profile.name}`,
-          description: "Logo design, brand identity, illustration, packaging, marketing and AI video work.",
-          path: "/work",
-          projects
-        })}
+        data={[
+          collectionSchema({
+            name: `Work — ${profile.name}`,
+            description: "Logo design, brand identity, illustration, packaging, marketing and AI video work.",
+            path: "/work",
+            projects
+          }),
+          breadcrumbSchema([
+            { name: "Home", href: "/" },
+            { name: "Work", href: "/work" }
+          ])
+        ]}
       />
     </section>
   );

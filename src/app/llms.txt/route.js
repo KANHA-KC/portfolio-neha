@@ -1,4 +1,4 @@
-import { getCategories, getExperience, getProfile, getProjects } from "@/content";
+import { getCategories, getExperience, getProfile, getProjects, getServices, getTestimonials } from "@/content";
 import { absolute, categoryPath, projectPath } from "@/lib/seo";
 
 // /llms.txt — a plain-Markdown summary of the site for AI assistants and answer engines
@@ -6,7 +6,14 @@ import { absolute, categoryPath, projectPath } from "@/lib/seo";
 const line = (text = "") => String(text).replace(/\s+/g, " ").trim();
 
 export async function GET() {
-  const [profile, projects, categories, experience] = await Promise.all([getProfile(), getProjects(), getCategories(), getExperience()]);
+  const [profile, projects, categories, experience, services, testimonials] = await Promise.all([
+    getProfile(),
+    getProjects(),
+    getCategories(),
+    getExperience(),
+    getServices(),
+    getTestimonials()
+  ]);
   // her own studio (role "Founder") isn't a client
   const clients = [...new Set(projects.filter((p) => p.role !== "Founder").map((p) => p.client).filter((c) => c && c !== "Client name"))];
   const role = profile.role.toLowerCase();
@@ -43,6 +50,15 @@ export async function GET() {
     ...(experience.length ? [`- Experience: ${experience.map((e) => `${e.role}, ${e.company} (${e.period})`).join("; ")}`] : []),
     ...(clients.length ? [`- Selected clients: ${clients.join(", ")}`] : []),
     "",
+    ...(services.length
+      ? ["## Services", "", ...services.map((s) => `- **${s.title}**: ${line(s.description)}`), ""]
+      : []),
+    ...(profile.workProcess?.length
+      ? ["## Design process", "", ...profile.workProcess.map((step, i) => `${i + 1}. **${step.title}**: ${line(step.description)}`), ""]
+      : []),
+    ...(testimonials.length
+      ? ["## Client testimonials", "", ...testimonials.map((t) => `- "${line(t.quote)}" — ${t.author}, ${t.role}`), ""]
+      : []),
     "## Contact",
     "",
     `- Website: ${absolute("/")}`,

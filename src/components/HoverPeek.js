@@ -191,7 +191,7 @@ export default function HoverPeek({ children, src, alt, position = "center top" 
             <div ref={imgRef} className="peek-media">
               {src ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img data-src={src} alt={alt || ""} decoding="async" style={{ objectPosition: position }} />
+                <img data-src={src} alt={alt || ""} width={CARD_W} height={CARD_H} decoding="async" style={{ objectPosition: position }} />
               ) : (
                 <span className="peek-placeholder">{children}</span>
               )}

@@ -7,18 +7,26 @@ import Experience from "@/components/home/Experience";
 import HoverPeek from "@/components/HoverPeek";
 import { peekImage, peekSlug } from "@/lib/peek";
 import JsonLd from "@/components/JsonLd";
-import { absolute, categoryPath, clip, SITE_OG_IMAGES } from "@/lib/seo";
+import { absolute, breadcrumbSchema, categoryPath, clip, lowerDiscipline, socialMeta } from "@/lib/seo";
 import { getCategories, getExperience, getProfile, getProjects } from "@/content";
 import AboutKpis from "@/components/AboutKpis";
 import { TOTALS } from "@/content/totals";
 
 export async function generateMetadata() {
   const p = await getProfile();
+  const pageTitle = `About ${p.name} — ${p.role}`;
+  const description = clip(`About ${p.name} — ${lowerDiscipline(p.role)} in ${p.location} crafting brand identities, logos, illustrations and packaging.`);
   return {
-    title: { absolute: `About ${p.name} — ${p.role}` },
-    description: clip(p.intro),
+    title: { absolute: pageTitle },
+    description,
     alternates: { canonical: "/about" },
-    openGraph: { title: `About ${p.name}`, description: clip(p.intro), url: "/about", type: "profile", images: SITE_OG_IMAGES }
+    ...socialMeta({
+      title: pageTitle,
+      description,
+      url: "/about",
+      siteName: `${p.name} — Portfolio`,
+      type: "profile"
+    })
   };
 }
 
@@ -290,7 +298,8 @@ export default async function AboutPage() {
       )}
 
       {/* ---- toolbox ---- */}
-      <section className="desk" aria-label="Tools">
+      <section className="desk" aria-labelledby="desk-tools-title">
+        <h2 id="desk-tools-title" className="sr-only">Design and AI Tools</h2>
         {kits.some((k) => k.items.length) && (
           <div className="desk-tools">
             {kits.filter((k) => k.items.length).map((kit) => (
@@ -330,7 +339,21 @@ export default async function AboutPage() {
         </Link>
       </section>
 
-      <JsonLd data={{ "@type": "ProfilePage", url: absolute("/about"), name: `About ${profile.name}`, mainEntity: { "@id": absolute("/#person") } }} />
+      <JsonLd
+        data={[
+          {
+            "@type": "ProfilePage",
+            url: absolute("/about"),
+            name: `About ${profile.name}`,
+            isPartOf: { "@id": absolute("/#website") },
+            mainEntity: { "@id": absolute("/#person") }
+          },
+          breadcrumbSchema([
+            { name: "Home", href: "/" },
+            { name: "About", href: "/about" }
+          ])
+        ]}
+      />
     </div>
   );
 }

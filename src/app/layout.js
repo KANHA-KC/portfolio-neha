@@ -6,8 +6,8 @@ import Footer from "@/components/Footer";
 import Cursor from "@/components/Cursor";
 import Preloader from "@/components/Preloader";
 import JsonLd from "@/components/JsonLd";
-import { getCategories, getProfile, getProjects } from "@/content";
-import { EXPERTISE, SITE_URL, clip, personSchema, websiteSchema } from "@/lib/seo";
+import { getCategories, getProfile, getProjects, getServices } from "@/content";
+import { EXPERTISE, SITE_TITLE, SITE_URL, clip, personSchema, socialMeta, websiteSchema } from "@/lib/seo";
 
 // Type system — PP Neue Montreal everywhere; Aubrey only for the big hero words.
 const montreal = localFont({
@@ -56,33 +56,32 @@ const patrick = Patrick_Hand({
 
 export async function generateMetadata() {
   const p = await getProfile();
-  const title = "Neha Ondhia - Brand, Graphic Designer, Illustrator";
+  const city = (p.location || "India").split(",")[0].trim();
+  const description = clip(`${p.name} — Brand designer, graphic designer and illustrator in ${p.location}. Logo, brand identity, illustration and packaging design.`);
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: title, template: `%s — ${p.name}` },
-    description: clip(p.intro),
+    title: { default: SITE_TITLE, template: `%s — ${p.name}` },
+    description,
     applicationName: `${p.name} Portfolio`,
     authors: [{ name: p.name, url: SITE_URL }],
     creator: p.name,
-    keywords: [p.name, `graphic designer ${(p.location || "India").split(",")[0].trim()}`, "brand identity designer India", "illustrator portfolio", ...EXPERTISE.map((e) => e.toLowerCase())],
+    keywords: [p.name, "brand designer", `brand designer ${city}`, `graphic designer ${city}`, "brand identity designer India", "illustrator portfolio", ...EXPERTISE.map((e) => e.toLowerCase())],
     // Search Console ownership: set GOOGLE_SITE_VERIFICATION to the token from the HTML-tag method.
     ...(process.env.GOOGLE_SITE_VERIFICATION && { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }),
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
-    // One favicon everywhere: public/favicon.ico
+    // Favicon: public/favicon.ico; Apple touch icon: public/brand/apple-icon.png
     icons: {
       icon: [{ url: "/favicon.ico", sizes: "any" }],
       shortcut: "/favicon.ico",
-      apple: "/favicon.ico"
+      apple: [{ url: "/brand/apple-icon.png", sizes: "180x180", type: "image/png" }]
     },
-    openGraph: {
-      title,
-      description: clip(p.headline || p.intro),
+    ...socialMeta({
+      title: SITE_TITLE,
+      description,
       url: "/",
       siteName: `${p.name} — Portfolio`,
-      type: "website",
-      locale: "en_IN"
-    },
-    twitter: { card: "summary_large_image", title, description: clip(p.headline || p.intro) }
+      images: null
+    })
   };
 }
 
@@ -91,7 +90,7 @@ export const viewport = {
 };
 
 export default async function RootLayout({ children }) {
-  const [profile, projects, categories] = await Promise.all([getProfile(), getProjects(), getCategories()]);
+  const [profile, projects, categories, services] = await Promise.all([getProfile(), getProjects(), getCategories(), getServices()]);
   return (
     <html lang="en" className={`${montreal.variable} ${aubrey.variable} ${marydale.variable} ${patrick.variable}`}>
       <body>
@@ -102,7 +101,7 @@ export default async function RootLayout({ children }) {
         <main id="main">{children}</main>
         <Footer site={profile} categories={categories} />
         <div className="grain" aria-hidden="true" />
-        <JsonLd data={[personSchema(profile), websiteSchema(profile)]} />
+        <JsonLd data={[personSchema(profile, services), websiteSchema(profile)]} />
       </body>
     </html>
   );

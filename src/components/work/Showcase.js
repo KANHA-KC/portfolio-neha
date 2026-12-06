@@ -6,11 +6,12 @@ import Gallery from "@/components/work/Gallery";
 import Reels from "@/components/work/Reels";
 
 // Visual project page for logos, branding, print and illustration: cover → brief → gallery mosaic.
-export default function Showcase({ project: p, next }) {
+export default function Showcase({ project: p, next, crumbs }) {
   return (
     <article className="case showcase" style={{ "--wash": p.palette.wash, "--frame": p.palette.frame, "--ink": p.palette.ink, "--spark": p.palette.spark }}>
       <ProjectHero
         project={p}
+        crumbs={crumbs}
         meta={[
           ["Sector", p.sector],
           ["Project Type", p.projectType],
