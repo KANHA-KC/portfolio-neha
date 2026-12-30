@@ -16,8 +16,9 @@ export const clip = (text = "", max = 155) => {
 
 export const SITE_TITLE = "Neha Ondhia — Brand Designer, Graphic Designer & Illustrator";
 
-// Pages that set their own `openGraph` replace the layout's, so they re-add the generated site card (app/opengraph-image.js).
-export const SITE_OG_IMAGES = [{ url: "/opengraph-image", width: 1200, height: 630, alt: SITE_TITLE }];
+// Small square logo: under 300px wide, so WhatsApp & co. show it as a thumbnail beside the text, not a full-width banner.
+// Don't add app/opengraph-image.js back: file-based images override this one. Projects have their own large card.
+export const SITE_OG_IMAGES = [{ url: "/brand/share-logo.png", width: 256, height: 256, type: "image/png", alt: "Neha Ondhia logo" }];
 
 export const categoryPath = (slug) => `/work/category/${slug}`;
 export const projectPath = (slug) => `/work/${slug}`;
@@ -48,7 +49,7 @@ export function socialMeta({
       ...imageProps
     },
     twitter: {
-      card: "summary_large_image",
+      card: images === SITE_OG_IMAGES ? "summary" : "summary_large_image",
       ...(title && { title }),
       ...(description && { description }),
       ...imageProps

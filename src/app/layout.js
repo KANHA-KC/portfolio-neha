@@ -79,8 +79,7 @@ export async function generateMetadata() {
       title: SITE_TITLE,
       description,
       url: "/",
-      siteName: `${p.name} — Portfolio`,
-      images: null
+      siteName: `${p.name} — Portfolio`
     })
   };
 }

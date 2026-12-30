@@ -1,4 +1,4 @@
-// Shared pieces for generated social share images (app/opengraph-image.js, app/work/[slug]/opengraph-image.js).
+// Shared pieces for generated social share images (app/work/[slug]/opengraph-image.js).
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
